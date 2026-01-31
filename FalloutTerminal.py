@@ -14,7 +14,7 @@ class FalloutTerminal:
         self.guesses = []
         self.word_length = 0
 
-    def clear_selection(self):
+    def clear_screen(self):
         # clear screen
         os.system("cls" if os.name == "nt" else "clear")
 
@@ -122,3 +122,37 @@ class FalloutTerminal:
 
     
     
+    def display_guesses(self):
+        if self.guesses:
+            print("\nPREVIOUS GUESSES")
+            print("-" * 30)
+            for guess in self.guesses:likeness = self.calculate_likeness(guess)
+            print(f"{guess}: {likeness}/{len(self.password)} correct")
+        print()
+    
+    def play(self):
+        self.clear_screen()
+        self.generate_words()
+
+        print("Initializing Robco Industries Terminal...")
+        time.sleep(1)
+
+        while self.attempts > 0:
+            self.clear_screen()
+            self.display_header()
+            self.display_words()
+            self.display_guesses()
+
+            print(f"\nPassword length: {self.word_length} characters")
+            print(f"Attempts remaining: {self.attempts}")
+            print("\nEnter you guess (or type 'quit' to exit):")
+
+            guess = input("> ").upper().strip()
+
+            if guess == "QUIT":
+                print("\nTerminal session terminated.")
+                return False
+
+            if guess not in self.selected_words:
+                print(f"")
+
